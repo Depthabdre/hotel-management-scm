@@ -1,12 +1,12 @@
-# BL1 candidate: exact included paths; SHA-256 file bytes.
-# This manifest is also included, without a self-checksum.
+# BL1 candidate exact file paths and SHA-256 bytes.
+# This manifest is included without a self-checksum.
 39ea3df7d3fd40c7bfb56f9728f6c8af3240c6e3a9dd595c86c24aab8e1f71e9  .gitignore
-3b2c23b5e50896cecddc2d8ba346cab8ed9eff60663ad9e3ae1015f372635a12  README.md
-46b0e7b3163c69aacb0bbafc259a969c8802949ab2781140b0a71700bf704754  docs/Artifact-Inspection.md
-63925b96ff7588c291a69eb51939a0c17094e47b010df13a296b6f7b10af8bdd  docs/CI-Inventory.md
-36622946ef7e5db7c55ff84c7e62fa59196db9750bd7ecec3b3f2bf78dc06541  docs/Configuration-Identification-and-Naming-Conventions.md
-667e6a965099d39e1546ed19435bb581a37a95d9747b21252ee996b93e50d8e4  docs/Initial-Project-Baseline-Record.md
-bdc414ad65288f1cbc796ad359fdc04f1849aedd355809cc41b33d6b310dee1a  docs/Scope-Design.md
+f99bcce63ca5670297ccc076c7dc9f545c131f08eeddf10190ea78cf82da018b  README.md
+9daee2a8e3c455995bfc863e972770173ad08daf4766e31c3777da4f3b3ada41  docs/Artifact-Inspection.md
+de8a4e379879c59a7e969a46e93856900363b1aebb5add4a9518bfca7d141f79  docs/CI-Inventory.md
+66e0658550c5e5e718775581effbecfc2e90073c82e36f25c7fc49fbe7a10dcb  docs/Configuration-Identification-and-Naming-Conventions.md
+5d29d8fd8e6fbb04e69f8dd6ca100f438756e26c274cdcc81203886af9233b96  docs/Initial-Project-Baseline-Record.md
+ad1bcec829105868e0062f694d5ab1d6ce67a05bce6fceb526cdb1db712d4942  docs/Scope-Design.md
 faf267b9404e62964f41ff3b0995a6f01b392ea58413bae4629bce0147914418  docs/User-Guide.md
 2e62f827f7949b363d208c568b0c83bfbc93170d6ef19348cadb8a18b7b007d0  releases/README.md
 64c1b3709e6edd617b3ceeb80b06659aeca0cb1665404d37a60ff6e45048405c  src/.prettierrc
@@ -566,5 +566,5 @@ f6e52f9dea99ad95a8ce80e89c554eb311eaaf367b3b3a5fa746ade415c370db  src/frontend/s
 fae4a510c63298316d1c838974d44a8a896113caf0426e9d7ea3e93be653bbd2  src/frontend/src/types/systemLogs.ts
 f05fae048078c4451de7cc13059409e462208dd30b3060db4bc9e0a99092b7e1  src/frontend/src/types/user.ts
 55134881a23efd2a1f9266d2d0752731ff9c40d0e867136cd8863ea679560a09  src/frontend/tsconfig.json
-79e6fbddd61dfe69e35a1afa97494f46fe9cc488bb974ef152fd3a9ad0200899  tests/Test-Plan.md
-3075eaec6b26366dbe3cef7d5728e29eea60367dcef97e22aa1a414302438985  tests/Verification-Report.md
+dc3d5c8855e28b6fd2173b0e7711189ee5cacf6e5921adf5db857ada027fbb14  tests/Verification-Report.md
+ba194b058a51a236d2a912263153f6ae9093e5c8f6f37e55c66fa830689eeab7  tests/check-in-test-cases.md

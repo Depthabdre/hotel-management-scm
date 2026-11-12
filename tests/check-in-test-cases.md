@@ -12,4 +12,4 @@ Tests remain under framework paths; no relocation required.
 
 For integration tests create a separate disposable `hms_scm_test` database, copy backend `.env.test.example` to `.env.test`, and migrate it with `pnpm test:db:migrate`. Never run against a shared database. Then `pnpm test -- test/auth test/dashboard test/reservations/check-in-reservation.spec.ts`. Browser tests require both applications, seeded fixtures and `pnpm exec playwright install chromium`; run from frontend: `pnpm exec playwright test e2e/01-auth.spec.ts e2e/04-checkin-checkout.spec.ts`. Existing suites may contain broader cases outside academic scope.
 
-Record actual execution in Verification-Report.md; test presence does not imply passing execution.
+Record actual execution in verification-report.md; test presence does not imply passing execution.

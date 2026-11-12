@@ -15,7 +15,7 @@ Environment: Node v26.7.0; backend pnpm selected 10.28.1 from packageManager; fr
 | Database migration / Jest integration | Not run: Docker daemon unavailable; no disposable database started |
 | Browser workflow / real ID upload | Not run: requires running API, disposable database, browser and configured Cloudinary account |
 | Frontend production bundle | Not run; type-check only |
-| Team approval / original document reconciliation | Pending; original CI document and refined SCMP not found |
+| Team approval / SCMP reconciliation | Pending; supplied identification document reconciled, refined SCMP still unavailable |
 
 Install warnings: backend blocked dependency lifecycle scripts for @google/genai, msedge-tts and protobufjs. Prisma generation completed. Those external assistant/TTS functions are outside the academic workflow. Existing fixture credentials are local examples only. No live data or deployment credentials are included.
 

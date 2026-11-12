@@ -6,11 +6,11 @@ Academic scope: staff login → role dashboard → guest check-in. Configuration
 
 ## Submission documents
 
-- [CI Inventory](docs/CI-Inventory.md)
-- [Configuration Identification and Naming Conventions](docs/Configuration-Identification-and-Naming-Conventions.md)
-- [Initial Project Baseline Record](docs/Initial-Project-Baseline-Record.md)
+- [CI Inventory](docs/ci-inventory.md)
+- [Configuration Identification and Naming Conventions](docs/configuration-identification-and-naming-conventions.md)
+- [Initial Project Baseline Record](docs/initial-project-baseline-record.md)
 
-The supplied Configuration Identification document and refined SCMP were not present locally or in a connected document session. Current submission documents are provisional; reconcile original IDs, owners, and policy when those inputs are supplied. No approval or prior inventory IDs have been inferred.
+The supplied Configuration Identification text has been reconciled: existing nine CI IDs and owners are retained, actual paths corrected, and discovered artifacts added. The refined SCMP file/text remains unavailable (the second supplied response repeated the identification document); `docs/scmp.pdf` is Planned. Confirm the SCMP before baseline approval.
 
 ## Implementation and layout
 
@@ -18,7 +18,7 @@ The supplied Configuration Identification document and refined SCMP were not pre
 
 Framework directories stay intact inside each package. Backend `test/` and frontend `e2e/` remain in their configured locations; root `tests/` holds the test plan and verification report. `releases/` holds release metadata. Additional source modules remain because the app entry point imports their routers, dashboards depend on shared services, and TypeScript builds the package as a whole. They are supporting implementation, not additional assessed workflows.
 
-See [artifact inspection](docs/Artifact-Inspection.md) for exact entry points and exclusions, [test plan](tests/Test-Plan.md), and [user guide](docs/User-Guide.md).
+See [artifact inspection](docs/artifact-inspection.md) for exact entry points and exclusions, [test plan](tests/check-in-test-cases.md), and [user guide](docs/user-guide.md).
 
 ## Local setup
 
@@ -50,4 +50,4 @@ Replace JWT placeholders with local random values. SMTP placeholders allow start
 
 ## Reproducibility
 
-Use committed package lockfiles. No `.env`, database dumps, original history, installed dependencies, generated outputs or captured browser reports are tracked. See `tests/Verification-Report.md` for checks and limitations. BL1 will point to the candidate commit in the baseline record only after explicit team approval.
+Use committed package lockfiles. No `.env`, database dumps, original history, installed dependencies, generated outputs or captured browser reports are tracked. See `tests/verification-report.md` for checks and limitations. BL1 will point to the candidate commit in the baseline record only after explicit team approval.
