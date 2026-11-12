@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Booking status</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="status">
+      <div class="icon" id="icon">⏳</div>
+      <h2 id="title">Checking your payment</h2>
+      <p class="sub" id="detail">One moment.</p>
+      <div id="summary" class="chosen" hidden></div>
+      <button id="close" class="ghost" hidden>Close</button>
+    </div>
+
+    <script>
+      const tg = window.Telegram?.WebApp;
+      tg?.ready();
+
+      const params = new URLSearchParams(location.search);
+      const reference = params.get('tx_ref');
+      const $ = (id) => document.getElementById(id);
+
+      const render = (icon, title, detail) => {
+        $('icon').textContent = icon;
+        $('title').textContent = title;
+        $('detail').textContent = detail;
+      };
+
+      $('close').onclick = () => (tg ? tg.close() : window.close());
+
+      (async () => {
+        if (!reference) return render('⚠️', 'Missing reference', 'This page needs a payment reference.');
+
+        try {
+          // Ask the server to re-verify with Chapa rather than waiting on the webhook.
+          await fetch(`/api/v1/public/bookings/${encodeURIComponent(reference)}/confirm`, {
+            method: 'POST',
+          });
+
+          const response = await fetch(`/api/v1/public/bookings/${encodeURIComponent(reference)}`);
+          const body = await response.json();
+          if (!response.ok) throw new Error(body.message || 'Could not read the booking');
+
+          const b = body.data;
+          $('summary').hidden = false;
+          $('summary').textContent = `${b.guest}, room ${b.room}, ${b.checkIn} to ${b.checkOut}, ${b.total} ETB`;
+          $('close').hidden = false;
+
+          if (b.status === 'CONFIRMED')
+            render('✅', 'Booking confirmed', `Reference ${b.reference}. See you soon.`);
+          else if (b.status === 'CANCELLED')
+            render('❌', 'Booking cancelled', 'The hold expired or the booking was cancelled.');
+          else
+            render('⏳', 'Payment not confirmed yet', 'If you paid, this updates within a minute.');
+        } catch (error) {
+          render('⚠️', 'Could not check the booking', error.message);
+          $('close').hidden = false;
+        }
+      })();
+    </script>
+  </body>
+</html>

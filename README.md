@@ -1,0 +1,53 @@
+# Hotel Management System — SCM assignment
+
+Private academic repository: https://github.com/Depthabdre/hotel-management-scm
+
+Academic scope: staff login → role dashboard → guest check-in. Configuration Manager: **Abdulhakim Kedir**. BL1 is pending team approval.
+
+## Submission documents
+
+- [CI Inventory](docs/CI-Inventory.md)
+- [Configuration Identification and Naming Conventions](docs/Configuration-Identification-and-Naming-Conventions.md)
+- [Initial Project Baseline Record](docs/Initial-Project-Baseline-Record.md)
+
+The supplied Configuration Identification document and refined SCMP were not present locally or in a connected document session. Current submission documents are provisional; reconcile original IDs, owners, and policy when those inputs are supplied. No approval or prior inventory IDs have been inferred.
+
+## Implementation and layout
+
+`src/frontend` is Next.js **16.2.9**, React **18.3.1**, TypeScript, Tailwind and next-intl. `src/backend` is Express **5.2.1**, TypeScript and Prisma **7.8.x** with PostgreSQL 16. Package versions are preserved, including backend 1.0.0 and frontend 0.1.0. Node >=22.12 and pnpm 10.28.1 are the backend's declared prerequisites.
+
+Framework directories stay intact inside each package. Backend `test/` and frontend `e2e/` remain in their configured locations; root `tests/` holds the test plan and verification report. `releases/` holds release metadata. Additional source modules remain because the app entry point imports their routers, dashboards depend on shared services, and TypeScript builds the package as a whole. They are supporting implementation, not additional assessed workflows.
+
+See [artifact inspection](docs/Artifact-Inspection.md) for exact entry points and exclusions, [test plan](tests/Test-Plan.md), and [user guide](docs/User-Guide.md).
+
+## Local setup
+
+Use a disposable local database. From repository root:
+
+```sh
+docker compose -f src/compose.yaml up -d
+cd src/backend
+cp .env.example .env
+pnpm install --frozen-lockfile
+pnpm exec prisma migrate deploy
+pnpm exec prisma generate
+pnpm exec prisma db seed
+pnpm exec ts-node-dev --respawn --transpile-only src/server.ts
+```
+
+In another terminal:
+
+```sh
+cd src/frontend
+cp .env.example .env.local
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+Open http://localhost:3001/en/login. Synthetic front desk account: `frontdesk@hotel.local`, demo password `password123`. These are public local fixtures, never deployment credentials. Backend listens on 4000. Keep `NEXT_PUBLIC_API_URL=http://localhost:4000` so the UI uses the real Express API.
+
+Replace JWT placeholders with local random values. SMTP placeholders allow startup but email workflows need a local SMTP service. Guest ID upload requires your own Cloudinary configuration; placeholders do not enable upload. Telegram and payment integrations are optional and have no configured credentials. Full interactive check-in requires a guest with ID type, code and uploaded ID URL, an available room, and a confirmed reservation. Keep all real guest records out of this repository.
+
+## Reproducibility
+
+Use committed package lockfiles. No `.env`, database dumps, original history, installed dependencies, generated outputs or captured browser reports are tracked. See `tests/Verification-Report.md` for checks and limitations. BL1 will point to the candidate commit in the baseline record only after explicit team approval.

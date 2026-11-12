@@ -1,0 +1,441 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+  // output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  OWNER
+  MANAGER
+  FRONT_DESK
+  HOUSE_KEEPING
+  ACCOUNTANT
+  ADMIN
+}
+
+enum RoomStatus {
+  AVAILABLE
+  OCCUPIED
+  CLEANING
+  MAINTENANCE
+  OUT_OF_ORDER
+}
+
+enum ReservationStatus {
+  PENDING
+  CONFIRMED
+  CHECKED_IN
+  CHECKED_OUT
+  CANCELLED
+  NO_SHOW
+}
+
+enum IdType {
+  FAYDA
+  PASSPORT
+}
+
+enum ReservationSource {
+  WALK_IN
+  ONLINE
+  PHONE
+  // AGENT
+}
+
+model User {
+  id           Int     @id @default(autoincrement())
+  firstName    String
+  middleName   String?
+  lastName     String
+  email        String  @unique
+  phone        String?
+  password     String
+  role         Role
+  refreshToken String?
+
+  mustChangePassword       Boolean   @default(true)
+  passwordResetToken       String?
+  passwordResetTokenExpiry DateTime?
+
+  telegramUsername String? @unique // no leading @; used to mention staff in the group
+  telegramChatId   String? @unique // pinned on first contact; usernames can be reassigned
+
+  active Boolean @default(true) // soft delete
+
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+  reservations     Reservation[]
+  createdTasks     HouseKeepingTask[] @relation("TaskCreator")
+  issuedInvoices   Invoice[]          @relation("InvoiceIssuer")
+  recordedPayments Payment[]          @relation("PaymentRecorder")
+  notifications    Notification[]
+}
+
+model Room {
+  id         Int        @id @default(autoincrement())
+  number     String     @unique
+  floor      Int
+  roomTypeId Int
+  status     RoomStatus @default(AVAILABLE)
+  active     Boolean    @default(true) // soft delete
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
+
+  type              RoomType           @relation(fields: [roomTypeId], references: [id])
+  reservations      Reservation[]
+  houseKeepingTasks HouseKeepingTask[]
+
+  @@index([roomTypeId])
+}
+
+// Price, capacity, amenities and photos belong to the type. A room is just a physical unit.
+model RoomType {
+  id          Int      @id @default(autoincrement())
+  name        String   @unique
+  code        String   @unique // derived from the name on create, then fixed
+  description String?
+  basePrice   Decimal  @db.Decimal(10, 2)
+  capacity    Int
+  amenities   String[] // Amenity.key values
+  active      Boolean  @default(true) // soft delete; inactive types are not bookable
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  rooms          Room[]
+  images         RoomTypeImage[]
+  seasonalPrices SeasonalPrice[]
+}
+
+model RoomTypeImage {
+  id         Int      @id @default(autoincrement())
+  roomTypeId Int
+  url        String
+  publicId   String? // set only for our own uploads; needed to delete the Cloudinary asset
+  caption    String?
+  position   Int      @default(0)
+  isCover    Boolean  @default(false)
+  createdAt  DateTime @default(now())
+
+  roomType RoomType @relation(fields: [roomTypeId], references: [id], onDelete: Cascade)
+
+  @@index([roomTypeId, position])
+}
+
+// Shared catalogue so an amenity is typed once and reused, with a Lucide icon name.
+model Amenity {
+  id        Int      @id @default(autoincrement())
+  key       String   @unique
+  label     String
+  icon      String
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model SeasonalPrice {
+  id         Int      @id @default(autoincrement())
+  roomTypeId Int? // null = applies to every room type ("All")
+  name       String
+  startDate  DateTime @db.Date
+  endDate    DateTime @db.Date
+  rate       Decimal  @db.Decimal(10, 2)
+  active     Boolean  @default(true) // soft delete
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  roomType RoomType? @relation(fields: [roomTypeId], references: [id])
+
+  @@index([roomTypeId, startDate, endDate])
+}
+
+model Guest {
+  id     Int     @id @default(autoincrement())
+  idType IdType? // fayda/passport
+  idCode String? // e.g: EP123456789
+  idUrl  String? // cloudinary url
+
+  fullName    String
+  nationality String?
+  email       String?
+  phone       String
+
+  telegramUserId String? @unique // set when the guest books through the Mini App
+
+  reservations Reservation[]
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  @@unique([idType, idCode])
+}
+
+model Reservation {
+  id          Int               @id @default(autoincrement())
+  checkIn     DateTime          @db.Date
+  checkOut    DateTime          @db.Date
+  adults      Int               @default(1)
+  children    Int               @default(0)
+  source      ReservationSource @default(WALK_IN)
+  status      ReservationStatus @default(PENDING)
+  totalAmount Decimal           @db.Decimal(10, 2)
+  notes       String?
+
+  roomId      Int
+  guestId     Int
+  createdById Int
+
+  folio     Folio?
+  room      Room   @relation(fields: [roomId], references: [id])
+  guest     Guest  @relation(fields: [guestId], references: [id])
+  createdBy User   @relation(fields: [createdById], references: [id])
+
+  checkedInAt  DateTime?
+  checkedOutAt DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  invoices     Invoice[]
+
+  @@index([guestId])
+  @@index([createdById])
+  @@index([roomId, checkIn, checkOut])
+}
+
+enum FolioStatus {
+  OPEN
+  CLOSED
+}
+
+enum FolioCategory {
+  ROOM
+  ROOM_SERVICE
+  RESTAURANT
+  BREAKFAST
+  BAR
+  MINIBAR
+  SPA
+  LAUNDRY
+  PARKING
+  TRANSPORT
+  TOUR
+  CONFERENCE
+  TELEPHONE
+  INTERNET
+  GIFT_SHOP
+  DAMAGE
+  OTHER
+}
+
+enum HouseKeepingType {
+  CLEANING
+  MAINTENANCE
+}
+
+enum HouseKeepingStatus {
+  PENDING
+  DONE
+}
+
+model Folio {
+  id Int @id @default(autoincrement())
+
+  status        FolioStatus @default(OPEN)
+  items         FolioItem[]
+  payments      Payment[]
+  reservationId Int         @unique
+
+  closedAt  DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  reservation Reservation @relation(fields: [reservationId], references: [id])
+  invoices    Invoice[]
+}
+
+model FolioItem {
+  id          Int           @id @default(autoincrement())
+  folioId     Int
+  invoiceId   Int?
+  description String
+  amount      Decimal       @db.Decimal(10, 2)
+  category    FolioCategory @default(OTHER)
+  quantity    Int?
+  unitPrice   Decimal?      @db.Decimal(10, 2)
+
+  createdAt DateTime @default(now()) // updatedAt ommited intentionally for immutability
+
+  invoice Invoice? @relation(fields: [invoiceId], references: [id])
+  folio   Folio    @relation(fields: [folioId], references: [id])
+
+  @@index([invoiceId])
+  @@index([folioId])
+}
+
+model HouseKeepingTask {
+  id       Int                @id @default(autoincrement())
+  taskType HouseKeepingType   @default(CLEANING)
+  status   HouseKeepingStatus @default(PENDING)
+  note     String?
+
+  roomId      Int
+  createdById Int?
+
+  completedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  room      Room  @relation(fields: [roomId], references: [id])
+  createdBy User? @relation("TaskCreator", fields: [createdById], references: [id])
+
+  @@index([status])
+  @@index([roomId])
+}
+
+enum InvoiceStatus {
+  ISSUED
+  PARTIALLY_PAID
+  PAID
+  VOID
+}
+
+enum PaymentMethod {
+  CASH
+  CARD_POS
+  TELEBIRR
+  BANK_TRANSFER
+  CHAPA
+  TELEGRAM // paid in the chat through Telegram Payments
+}
+
+enum PaymentStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  REFUNDED
+}
+
+model Invoice {
+  id            Int    @id @default(autoincrement())
+  number        String @unique // e.g. INV-2026-000123
+  folioId       Int
+  reservationId Int
+  billedTo      String // guest name, or a company for split bills
+  currency      String @default("ETB")
+
+  subtotal      Decimal @db.Decimal(10, 2)
+  serviceCharge Decimal @db.Decimal(10, 2)
+  vat           Decimal @db.Decimal(10, 2)
+  total         Decimal @db.Decimal(10, 2)
+
+  status     InvoiceStatus @default(ISSUED)
+  pdfUrl     String?
+  issuedById Int
+  issuedAt   DateTime      @default(now())
+  paidAt     DateTime?
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+
+  folio       Folio       @relation(fields: [folioId], references: [id])
+  reservation Reservation @relation(fields: [reservationId], references: [id])
+  issuedBy    User        @relation("InvoiceIssuer", fields: [issuedById], references: [id])
+  items       FolioItem[]
+  payments    Payment[]
+
+  @@index([folioId])
+  @@index([reservationId])
+  @@index([status])
+}
+
+model Payment {
+  id           Int           @id @default(autoincrement())
+  folioId      Int // the ledger this payment belongs to
+  invoiceId    Int? // set once applied to an issued invoice; null for an unallocated deposit
+  amount       Decimal       @db.Decimal(10, 2)
+  method       PaymentMethod
+  status       PaymentStatus @default(COMPLETED)
+  reference    String? // POS slip no., Telebirr txn id, Chapa tx_ref
+  recordedById Int
+  createdAt    DateTime      @default(now())
+
+  folio      Folio    @relation(fields: [folioId], references: [id])
+  invoice    Invoice? @relation(fields: [invoiceId], references: [id])
+  recordedBy User     @relation("PaymentRecorder", fields: [recordedById], references: [id])
+
+  @@index([folioId])
+  @@index([invoiceId])
+}
+
+model AuditLog {
+  id       Int    @id @default(autoincrement())
+  userId   Int?
+  action   String
+  entity   String
+  entityId Int?
+  summary  String
+  before   Json?
+  after    Json?
+
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([entity, entityId])
+  @@index([createdAt])
+}
+
+// HTTP error telemetry (4xx/5xx) for the admin System Logs panel. Distinct from AuditLog,
+// which records business changes. Actor is a plain userId, not an enforced relation.
+model ErrorLog {
+  id         Int      @id @default(autoincrement())
+  method     String
+  path       String
+  statusCode Int
+  code       String?
+  message    String?
+  userId     Int?
+  ip         String?
+  userAgent  String?
+  createdAt  DateTime @default(now())
+
+  @@index([statusCode])
+  @@index([createdAt])
+}
+
+enum NotificationType {
+  RESERVATION_CREATED
+  RESERVATION_CANCELLED
+  RESERVATION_NO_SHOW
+  GUEST_CHECKED_IN
+  GUEST_CHECKED_OUT
+  HOUSEKEEPING_TASK_CREATED
+  HOUSEKEEPING_TASK_DONE
+  ROOM_MAINTENANCE
+  INVOICE_ISSUED
+  INVOICE_VOIDED
+  PAYMENT_RECORDED
+  USER_CREATED
+}
+
+model Notification {
+  id       Int              @id @default(autoincrement())
+  userId   Int
+  type     NotificationType
+  title    String
+  body     String
+  link     String?
+  entity   String?
+  entityId Int?
+
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, readAt])
+  @@index([userId, createdAt])
+}

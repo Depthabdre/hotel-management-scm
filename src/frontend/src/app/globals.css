@@ -1,0 +1,539 @@
+/* frontend/src/app/globals.css */
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* --- 1. DESIGN SYSTEM DESIGN TOKENS (Hermela v1.0) --- */
+:root {
+  /* Colors - Backgrounds & Cards */
+  --background: #f5f5f4;
+  /* Stone-100 (Main Background) */
+  --foreground: #171717;
+  /* Neutral-900 (Primary Text) */
+  --card: #ffffff;
+  /* White (Card Background) */
+  --card-foreground: #171717;
+  /* Neutral-900 */
+
+  --popover: #ffffff;
+  --popover-foreground: #171717;
+
+  /* Primary Brand & Button Colors */
+  --primary: #d9f99d;
+  /* Lime-200 (Default & Pressed Brand Primary) */
+  --primary-foreground: #171717;
+  /* Neutral-900 */
+  --primary-hover: #bef264;
+  /* Lime-300 (Vibrant Glowing Hover) */
+  --primary-disabled: #f7fee7;
+  /* Lime-50 */
+
+  /* Secondary Brand & Button Colors */
+  --secondary: #fafaf9;
+  /* Stone-50 (Default) */
+  --secondary-foreground: #171717;
+  /* Neutral-900 */
+  --secondary-hover: #e7e5e4;
+  /* Stone-200 (Crisp visible hover contrast against light backgrounds) */
+  --secondary-pressed: #d9f99d;
+  /* Lime-200 */
+  --secondary-disabled: #f7fee7;
+  /* Lime-50 */
+
+  /* Muted & Neutral States */
+  --muted: #fafaf9;
+  /* Stone-50 */
+  --muted-foreground: #737373;
+  /* Neutral-500 (Secondary Text) */
+
+  --accent: #f5f5f4;
+  /* Stone-100 (Hover/Highlight Backgrounds) */
+  --accent-foreground: #171717;
+
+  /* Standard Borders, Inputs, & Focus Rings */
+  --border: #e5e5e0;
+  /* Soft Neutral Divider standard */
+  --input: #e5e5e0;
+  --ring: #d9f99d;
+  /* Lime Focus Indicator */
+  --empty-ring: #e2e8f0;
+  /* High-contrast Donut Ring Empty Track */
+
+  /* System/Border State Colors */
+  --border-success: #4ade80;
+  /* Green-400 */
+  --border-error: #f87171;
+  /* Red-400 */
+  --border-info: #60a5fa;
+  /* Blue-400 */
+  --border-warning: #facc15;
+  /* Yellow-400 */
+  --border-accent: #a78bfa;
+  /* Violet-400 */
+
+  /* Status and Badge Colors */
+  --destructive: #f87171;
+  /* Red-400 (Destructive Standard) */
+  --destructive-foreground: #ffffff;
+
+  --badge-success-bg: #bbf7d0;
+  /* Green-200 (Available Badge) */
+  --badge-success-txt: #15803d;
+  /* Green-700 */
+
+  --badge-error-bg: #fecaca;
+  /* Red-200 (Out of Order / Cancelled Badge) */
+  --badge-error-txt: #b91c1c;
+  /* Red-700 */
+
+  --badge-info-bg: #bfdbfe;
+  /* Blue-200 (Cleaning Badge) */
+  --badge-info-txt: #1d4ed8;
+  /* Blue-700 */
+
+  --badge-warning-bg: #fef08a;
+  /* Yellow-200 (Maintenance Badge) */
+  --badge-warning-txt: #a16207;
+  /* Yellow-800 */
+
+  --badge-special-bg: #ddd6fe;
+  /* Violet-200 (Occupied Badge) */
+  --badge-special-txt: #6d28d9;
+  /* Violet-700 */
+
+  /* Sidebar Core Theme variables aligned to tokens */
+  --sidebar: #ffffff;
+  --sidebar-foreground: #171717;
+  --sidebar-primary: #d9f99d;
+  --sidebar-primary-foreground: #171717;
+  --sidebar-accent: #f5f5f4;
+  --sidebar-accent-foreground: #171717;
+  --sidebar-border: #e5e5e0;
+  --sidebar-ring: #d9f99d;
+}
+
+/* --- 1.1 DARK MODE DESIGN SYSTEM TOKENS (Figma Calibrated) --- */
+.dark {
+  /* Colors - Backgrounds & Cards */
+  --background: #161b1f;
+  /* Dark mode main background */
+  --foreground: #e4e4e7;
+  /* Zinc-200 (Primary Text) */
+  --card: #232a2e;
+  /* Dark mode card background */
+  --card-foreground: #e4e4e7;
+  /* Zinc-200 */
+
+  --popover: #232a2e;
+  --popover-foreground: #e4e4e7;
+
+  /* Primary Brand & Button Colors */
+  --primary: #d9f99d;
+  /* Lime-200 (Brand Primary) */
+  --primary-foreground: #171717;
+  /* Neutral-900 (High-contrast text on Lime) */
+  --primary-hover: #bef264;
+  /* Lime-300 */
+  --primary-disabled: #f7fee7;
+  /* Lime-50 */
+
+  /* Secondary Brand & Button Colors (Side navigation buttons & utility) */
+  --secondary: #354141;
+  /* Side navigation background */
+  --secondary-foreground: #e4e4e7;
+  /* Zinc-200 */
+  --secondary-hover: #485757;
+  --secondary-pressed: #d9f99d;
+  --secondary-disabled: #283232;
+
+  /* Muted & Neutral States */
+  --muted: #232a2e;
+  --muted-foreground: #d4d4d8;
+  /* Zinc-300 (Secondary Text) */
+
+  --accent: #354141;
+  --accent-foreground: #e4e4e7;
+
+  /* Standard Borders, Inputs, & Focus Rings */
+  --border: #2e373c;
+  --input: #2a3237;
+  --ring: #d9f99d;
+  --empty-ring: #3a444c;
+  /* High-contrast Donut Ring Empty Track against #232a2e */
+
+  /* System/Border State Colors */
+  --border-success: #22c55e;
+  --border-error: #ef4444;
+  --border-info: #3b82f6;
+  --border-warning: #eab308;
+  --border-accent: #8b5cf6;
+
+  /* Status and Badge Colors */
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+
+  --badge-success-bg: rgba(34, 197, 94, 0.15);
+  --badge-success-txt: #86efac;
+
+  --badge-error-bg: rgba(239, 68, 68, 0.15);
+  --badge-error-txt: #fca5a5;
+
+  --badge-info-bg: rgba(59, 130, 246, 0.15);
+  --badge-info-txt: #93c5fd;
+
+  --badge-warning-bg: rgba(234, 179, 8, 0.15);
+  --badge-warning-txt: #fde047;
+
+  --badge-special-bg: rgba(139, 92, 246, 0.15);
+  --badge-special-txt: #d8b4fe;
+
+  /* Sidebar Core Theme variables aligned to tokens */
+  --sidebar: #232a2e;
+  --sidebar-foreground: #e4e4e7;
+  --sidebar-primary: #d9f99d;
+  --sidebar-primary-foreground: #171717;
+  --sidebar-accent: #354141;
+  --sidebar-accent-foreground: #e4e4e7;
+  --sidebar-border: #2e373c;
+  --sidebar-ring: #d9f99d;
+}
+
+/* --- 2. SINGLE UNIFIED TAILWIND THEME CONFIGURATION (v4 COMPLIANT) --- */
+@theme {
+  /* Set Poppins & Noto Sans Ethiopic Font Families */
+  --font-sans: var(--font-poppins), var(--font-noto-ethiopic), "Noto Sans Ethiopic", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-ethiopic: var(--font-noto-ethiopic), "Noto Sans Ethiopic", var(--font-poppins), -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Map core variables directly to Tailwind properties */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-disabled: var(--primary-disabled);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary-hover: var(--secondary-hover);
+  --color-secondary-pressed: var(--secondary-pressed);
+  --color-secondary-disabled: var(--secondary-disabled);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Border State Colors */
+  --color-border-success: var(--border-success);
+  --color-border-error: var(--border-error);
+  --color-border-info: var(--border-info);
+  --color-border-warning: var(--border-warning);
+  --color-border-accent: var(--border-accent);
+
+  /* Status Badges Mapping (Hermela v1.0 Standard Badges) */
+  --color-badge-success-bg: var(--badge-success-bg);
+  --color-badge-success-txt: var(--badge-success-txt);
+
+  --color-badge-error-bg: var(--badge-error-bg);
+  --color-badge-error-txt: var(--badge-error-txt);
+
+  --color-badge-info-bg: var(--badge-info-bg);
+  --color-badge-info-txt: var(--badge-info-txt);
+
+  --color-badge-warning-bg: var(--badge-warning-bg);
+  --color-badge-warning-txt: var(--badge-warning-txt);
+
+  --color-badge-special-bg: var(--badge-special-bg);
+  --color-badge-special-txt: var(--badge-special-txt);
+
+  /* Sidebar Theme Configuration */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Component Visual Aliases */
+  --color-bg-primary: var(--background);
+  --color-bg-secondary: var(--secondary);
+  --color-bg-card: var(--card);
+  --color-txt-primary: var(--foreground);
+  --color-txt-secondary: var(--muted-foreground);
+
+  /* --- Spacing System (Hermela v1.0 8-Point Scale) --- */
+  --spacing-space-0: 0px;
+  --spacing-space-1: 4px;
+  /* Space-1 (4px) */
+  --spacing-space-2: 8px;
+  /* Space-2 (8px) */
+  --spacing-space-3: 12px;
+  /* Space-3 (12px) */
+  --spacing-space-4: 16px;
+  /* Space-4 (16px) */
+  --spacing-space-5: 20px;
+  /* Space-5 (20px) */
+  --spacing-space-6: 24px;
+  /* Space-6 (24px) */
+
+  /* --- Border Radius Scale (Hermela v1.0 Radius Tokens) --- */
+  --radius-small: 8px;
+  /* Small (8px) */
+  --radius-medium: 12px;
+  /* Medium (12px) */
+  --radius-large: 24px;
+  /* Large (24px) Standard */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 24px;
+
+  /* --- Standard Elevation Shadow (Hermela v1.0 standard: X:0, Y:4, B:6, S:1) --- */
+  --shadow-card-shadow: 0px 4px 6px 1px rgba(23, 23, 23, 0.05);
+  --shadow-sm: 0px 4px 6px 1px rgba(23, 23, 23, 0.05);
+
+  /* --- Typography Scale (Figma Relative Poppins Units) --- */
+  --text-h1: 3rem;
+  /* Heading 1 (48px) */
+  --text-h1--line-height: 2.7rem;
+  /* 90% */
+  --text-h1--font-weight: 800;
+  /* ExtraBold */
+
+  --text-h2: 1.875rem;
+  /* Heading 2 (30px) */
+  --text-h2--line-height: 2.25rem;
+  /* Balanced to 120% for developer readability (36px) */
+  --text-h2--font-weight: 600;
+  /* SemiBold */
+
+  --text-h3: 1.5rem;
+  /* Heading 3 (24px) */
+  --text-h3--line-height: 2.25rem;
+  /* 36px */
+  --text-h3--font-weight: 600;
+  /* SemiBold */
+
+  --text-h4: 1.25rem;
+  /* Heading 4 (20px) */
+  --text-h4--line-height: 1.75rem;
+  /* 28px */
+  --text-h4--font-weight: 600;
+  /* SemiBold */
+
+  --text-text-3xl: 1.875rem;
+  /* Text-3XL (30px) */
+  --text-text-3xl--font-weight: 500;
+  /* Medium */
+
+  --text-text-2xl: 1.5rem;
+  /* Text-2XL (24px) */
+  --text-text-2xl--font-weight: 600;
+  /* SemiBold */
+
+  --text-large-text: 1.125rem;
+  /* Large Text (18px) */
+  --text-large-text--font-weight: 400;
+  /* Regular */
+
+  --text-medium-text: 0.875rem;
+  /* Medium Text (14px) */
+  --text-medium-text--font-weight: 400;
+  /* Configurable between 400/700 dynamically */
+
+  --text-small-text: 0.75rem;
+  /* Small Text (12px) */
+  --text-small-text--font-weight: 400;
+  /* Configurable between 400/500/700 dynamically */
+
+  --text-xsmall: 0.6875rem;
+  /* XSmall (10-11px) */
+  --text-xsmall--font-weight: 400;
+  /* Configurable between 400/700 dynamically */
+}
+
+@layer base {
+  body {
+    background-color: var(--color-bg-primary);
+    color: var(--color-txt-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    @apply bg-background text-foreground;
+  }
+
+  html[lang="am"],
+  html[lang="am"] body,
+  html.font-ethiopic,
+  html.font-ethiopic body {
+    font-family: var(--font-ethiopic);
+  }
+
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans;
+  }
+}
+
+/* --- 4. CORE MICRO-INTERACTIONS --- */
+@keyframes shake {
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  20%,
+  60% {
+    transform: translateX(-6px);
+  }
+
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
+}
+
+.animate-shake {
+  animation: shake 0.4s ease-in-out;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 35s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused !important;
+}
+
+/* Hide scrollbar utility */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+  /* Chrome, Safari, Opera */
+}
+
+/* Sleek custom scrollbar utility */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #d6d3d1;
+  border-radius: 9999px;
+}
+
+.dark .custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #354141;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #a8a29e;
+}
+
+.dark .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #4a5c5c;
+}
+
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #d6d3d1 transparent;
+}
+
+.dark .custom-scrollbar {
+  scrollbar-color: #354141 transparent;
+}
+
+/* --- Global Browser Autofill Overrides (Light & Dark Mode) --- */
+html.dark input,
+html.dark textarea,
+html.dark select {
+  color-scheme: dark;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+textarea:-webkit-autofill:active,
+select:-webkit-autofill,
+select:-webkit-autofill:hover,
+select:-webkit-autofill:focus,
+select:-webkit-autofill:active {
+  -webkit-text-fill-color: #171717 !important;
+  caret-color: #171717 !important;
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+  box-shadow: 0 0 0 1000px #ffffff inset !important;
+  transition: background-color 5000s ease-in-out 0s, color 5000s ease-in-out 0s;
+}
+
+html.dark input:-webkit-autofill,
+html.dark input:-webkit-autofill:hover,
+html.dark input:-webkit-autofill:focus,
+html.dark input:-webkit-autofill:active,
+html.dark textarea:-webkit-autofill,
+html.dark textarea:-webkit-autofill:hover,
+html.dark textarea:-webkit-autofill:focus,
+html.dark textarea:-webkit-autofill:active,
+html.dark select:-webkit-autofill,
+html.dark select:-webkit-autofill:hover,
+html.dark select:-webkit-autofill:focus,
+html.dark select:-webkit-autofill:active,
+.dark input:-webkit-autofill,
+.dark input:-webkit-autofill:hover,
+.dark input:-webkit-autofill:focus,
+.dark input:-webkit-autofill:active,
+.dark textarea:-webkit-autofill,
+.dark textarea:-webkit-autofill:hover,
+.dark textarea:-webkit-autofill:focus,
+.dark textarea:-webkit-autofill:active,
+.dark select:-webkit-autofill,
+.dark select:-webkit-autofill:hover,
+.dark select:-webkit-autofill:focus,
+.dark select:-webkit-autofill:active {
+  color-scheme: dark !important;
+  -webkit-text-fill-color: #e4e4e7 !important;
+  caret-color: #e4e4e7 !important;
+  -webkit-box-shadow: 0 0 0 1000px #232a2e inset !important;
+  box-shadow: 0 0 0 1000px #232a2e inset !important;
+  transition: background-color 5000s ease-in-out 0s, color 5000s ease-in-out 0s;
+}

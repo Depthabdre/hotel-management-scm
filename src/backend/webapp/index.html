@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Hill Side Hotel</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Hill Side Hotel</h1>
+      <p class="sub">Book a room in a few taps</p>
+    </header>
+
+    <main>
+      <section id="step-dates" class="step">
+        <h2>1. Your stay</h2>
+        <div class="row">
+          <label>Check in<input type="date" id="from" /></label>
+          <label>Check out<input type="date" id="to" /></label>
+        </div>
+        <div class="row">
+          <label>Adults<input type="number" id="adults" value="1" min="1" max="10" /></label>
+          <label>Children<input type="number" id="children" value="0" min="0" max="10" /></label>
+        </div>
+        <button id="search" class="primary">Find rooms</button>
+        <p id="dates-error" class="error" hidden></p>
+      </section>
+
+      <section id="step-rooms" class="step" hidden>
+        <h2>2. Choose a room</h2>
+        <p id="rooms-summary" class="sub"></p>
+        <div id="rooms"></div>
+      </section>
+
+      <section id="step-details" class="step" hidden>
+        <h2>3. Your details</h2>
+        <p id="chosen" class="chosen"></p>
+        <label>Full name<input type="text" id="fullName" autocomplete="name" /></label>
+        <label>Phone<input type="tel" id="phone" placeholder="+2519..." autocomplete="tel" /></label>
+        <label>Email <span class="muted">optional</span><input type="email" id="email" autocomplete="email" /></label>
+        <label>Notes <span class="muted">optional</span><textarea id="notes" rows="2"></textarea></label>
+        <button id="book" class="primary">Continue to payment</button>
+        <button id="back" class="ghost">Back</button>
+        <p id="book-error" class="error" hidden></p>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+    <section id="step-done" class="card" hidden>
+    <h2>You are booked</h2>
+    <p id="done-detail" class="meta"></p>
+    <p class="meta">We have sent the details to your chat. Show the reference at the front desk.</p>
+  </section>
+
+</body>
+</html>
