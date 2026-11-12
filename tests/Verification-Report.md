@@ -20,3 +20,5 @@ Environment: Node v26.7.0; backend pnpm selected 10.28.1 from packageManager; fr
 Install warnings: backend blocked dependency lifecycle scripts for @google/genai, msedge-tts and protobufjs. Prisma generation completed. Those external assistant/TTS functions are outside the academic workflow. Existing fixture credentials are local examples only. No live data or deployment credentials are included.
 
 This report proves source preparation and compilation checks, not complete runtime acceptance. Complete disposable-database and interactive workflow checks before approving BL1. No prior HTML test report is represented as current evidence.
+
+Staged diff whitespace check reported inherited trailing whitespace and blank EOF lines in copied source/tests. Preserved source formatting; this was not a clean whitespace check. No compilation failures were observed.
