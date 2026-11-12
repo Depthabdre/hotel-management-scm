@@ -7,7 +7,7 @@
 | Prepared | 2026-11-12 |
 | Repository | https://github.com/Depthabdre/hotel-management-scm (private) |
 | Branch | main |
-| Candidate full commit SHA | CANDIDATE_SHA_PENDING |
+| Candidate full commit SHA | `51cb2eb41ca00684c62c97ac69a774fdcb295445` ([commit](https://github.com/Depthabdre/hotel-management-scm/commit/51cb2eb41ca00684c62c97ac69a774fdcb295445)) |
 | Scope | Staff login → role dashboard → guest check-in; required runtime dependencies |
 | Included files | Exact repository-relative paths and SHA-256 in [BL1 file manifest](../releases/BL1-files.sha256); includes the manifest itself without a self-checksum |
 | CI inventory | [ci-inventory.md](ci-inventory.md), original nine IDs/owners retained; added CIs follow supplied convention |
