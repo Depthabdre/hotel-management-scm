@@ -22,12 +22,29 @@ See [artifact inspection](docs/artifact-inspection.md) for exact entry points an
 
 ## Local setup
 
-Use a disposable local database. From repository root:
+### Prerequisites
+
+Install Node.js 22.12 or later, pnpm 10.28.1, and Docker with Compose. Use a disposable local database. The Compose file binds PostgreSQL to `127.0.0.1:5434`, while the backend and frontend use ports `4000` and `3001` respectively. Free those ports before starting the project.
+
+### Start the database and API
+
+From the repository root, start PostgreSQL, then check its container status:
 
 ```sh
 docker compose -f src/compose.yaml up -d
+docker compose -f src/compose.yaml ps
+```
+
+Once PostgreSQL is running, configure the API, apply migrations, and seed the local database:
+
+```sh
 cd src/backend
 cp .env.example .env
+```
+
+Check that `DATABASE_URL` in `.env` points to the local `hms_scm` database on port `5434`. Replace the JWT placeholders with local random values, then run:
+
+```sh
 pnpm install --frozen-lockfile
 pnpm exec prisma migrate deploy
 pnpm exec prisma generate
@@ -35,7 +52,9 @@ pnpm exec prisma db seed
 pnpm exec ts-node-dev --respawn --transpile-only src/server.ts
 ```
 
-In another terminal:
+### Start the web app
+
+In a second terminal opened at the repository root:
 
 ```sh
 cd src/frontend
@@ -44,9 +63,13 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open http://localhost:3001/en/login. Synthetic front desk account: `frontdesk@hotel.local`, demo password `password123`. These are public local fixtures, never deployment credentials. Backend listens on 4000. Keep `NEXT_PUBLIC_API_URL=http://localhost:4000` so the UI uses the real Express API.
+### Open the check-in demo
 
-Replace JWT placeholders with local random values. SMTP placeholders allow startup but email workflows need a local SMTP service. Guest ID upload requires your own Cloudinary configuration; placeholders do not enable upload. Telegram and payment integrations are optional and have no configured credentials. Full interactive check-in requires a guest with ID type, code and uploaded ID URL, an available room, and a confirmed reservation. Keep all real guest records out of this repository.
+1. Open http://localhost:3001/en/login and sign in as `frontdesk@hotel.local` with the local fixture password `password123`.
+2. From the front desk dashboard, follow the [check-in walkthrough](docs/user-guide.md). Use a confirmed reservation, an available room, and a synthetic guest with an ID type, code, and uploaded ID URL.
+3. Configure Cloudinary in the local backend `.env` if you need to upload a synthetic ID image. The example placeholders cannot upload files. Keep real guest records out of the repository.
+
+Keep `NEXT_PUBLIC_API_URL=http://localhost:4000` so the browser connects to the local Express API. SMTP and Telegram are only needed for their respective workflows, and this demo does not require a payment integration.
 
 ## Reproducibility
 
