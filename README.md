@@ -63,9 +63,13 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open http://localhost:3001/en/login. Synthetic front desk account: `frontdesk@hotel.local`, demo password `password123`. These are public local fixtures, never deployment credentials. Backend listens on 4000. Keep `NEXT_PUBLIC_API_URL=http://localhost:4000` so the UI uses the real Express API.
+### Open the check-in demo
 
-SMTP placeholders allow startup but email workflows need a local SMTP service. Guest ID upload requires your own Cloudinary configuration; placeholders do not enable upload. Telegram and payment integrations are optional and have no configured credentials. Full interactive check-in requires a guest with ID type, code and uploaded ID URL, an available room, and a confirmed reservation. Keep all real guest records out of this repository.
+1. Open http://localhost:3001/en/login and sign in as `frontdesk@hotel.local` with the local fixture password `password123`.
+2. From the front desk dashboard, follow the [check-in walkthrough](docs/user-guide.md). Use a confirmed reservation, an available room, and a synthetic guest with an ID type, code, and uploaded ID URL.
+3. Configure Cloudinary in the local backend `.env` if you need to upload a synthetic ID image. The example placeholders cannot upload files. Keep real guest records out of the repository.
+
+Keep `NEXT_PUBLIC_API_URL=http://localhost:4000` so the browser connects to the local Express API. SMTP and Telegram are only needed for their respective workflows, and this demo does not require a payment integration.
 
 ## Reproducibility
 
