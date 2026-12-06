@@ -22,7 +22,11 @@ See [artifact inspection](docs/artifact-inspection.md) for exact entry points an
 
 ## Local setup
 
-Use a disposable local database. From repository root:
+### Prerequisites
+
+Install Node.js 22.12 or later, pnpm 10.28.1, and Docker with Compose. Use a disposable local database. The Compose file binds PostgreSQL to `127.0.0.1:5434`, while the backend and frontend use ports `4000` and `3001` respectively. Free those ports before starting the project.
+
+From the repository root:
 
 ```sh
 docker compose -f src/compose.yaml up -d
