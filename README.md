@@ -1,11 +1,12 @@
 # Hotel Management System — SCM assignment
 
-Private academic repository: https://github.com/Depthabdre/hotel-management-scm
+[Public academic repository](https://github.com/Depthabdre/hotel-management-scm)
 
 Academic scope: staff login → role dashboard → guest check-in. Configuration Manager: **Abdulhakim Kedir**. BL1 is pending team approval.
 
 ## Submission documents
 
+- [SCM Tool Identification and Demonstration — Group Report](docs/scm-tool-identification-and-demo.md)
 - [CI Inventory](docs/ci-inventory.md)
 - [Configuration Identification and Naming Conventions](docs/configuration-identification-and-naming-conventions.md)
 - [Initial Project Baseline Record](docs/initial-project-baseline-record.md)
